@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 import cv2
 import av
 import numpy as np
@@ -21,8 +22,12 @@ class VideoProcessorClass(VideoProcessorBase):
         self._latest_metrics = None
         self._exercise_type = "Squats"
 
-        model_path = os.path.join(os.getcwd(), "ml_models", "pose_landmarker_full.task")
-        base_option = python.BaseOptions(model_asset_path=model_path)
+        from pathlib import Path
+
+        BASE_DIR = Path(__file__).resolve().parents[2]   # Main App folder
+        model_path = BASE_DIR / "ml_models" / "pose_landmarker_full.task"
+
+        base_option = python.BaseOptions(model_asset_path=str(model_path))
 
         options = vision.PoseLandmarkerOptions(
             base_options=base_option,
